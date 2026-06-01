@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Chrome
+      - name: Install Google Chrome
         run: |
           sudo apt-get update
           sudo apt-get install -y google-chrome-stable
@@ -30,8 +30,10 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run Selenium tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}
         run: |
-          pytest tests/test_login.py --alluredir=reports/allure-results -v
+          python -m pytest tests/test_login.py --alluredir=reports/allure-results -v
 
       - name: Upload Allure Results
         if: always()

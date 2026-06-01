@@ -1,0 +1,7 @@
+username,password,expected,description
+tomsmith,SuperSecretPassword!,PASS,Login valid
+tomsmith,wrongpass,FAIL,Password salah
+wronguser,SuperSecretPassword!,FAIL,Username tidak ada
+,SuperSecretPassword!,FAIL,Username kosong
+tomsmith,,FAIL,Password kosong
+,,FAIL,Username dan password kosong

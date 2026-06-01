@@ -1,0 +1,9 @@
+first_name,last_name,username,password,expected,description
+Bambang,Pamungkas,bambang123,Test@1234,VALID_DATA,Data register valid
+,,, ,ALL_EMPTY,Semua field kosong
+,Pamungkas,bambang123,Test@1234,FIRST_NAME_EMPTY,First Name kosong
+Bambang,,bambang123,Test@1234,LAST_NAME_EMPTY,Last Name kosong
+Bambang,Pamungkas,,Test@1234,USERNAME_EMPTY,UserName kosong
+Bambang,Pamungkas,bambang123,,PASSWORD_EMPTY,Password kosong
+Bambang,Pamungkas,bambang123,123,PASSWORD_INVALID,Password terlalu pendek
+Bambang,Pamungkas,bambang123,test1234,PASSWORD_INVALID,Password tanpa huruf besar dan karakter khusus   

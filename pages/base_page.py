@@ -30,6 +30,11 @@ class BasePage:
             EC.presence_of_element_located(locator)
         )
 
+    def find_visible(self, locator):
+        return self.wait.until(
+            EC.visibility_of_element_located(locator)
+        )
+
     def find_clickable(self, locator):
         return self.wait.until(
             EC.element_to_be_clickable(locator)
@@ -38,6 +43,20 @@ class BasePage:
     def click(self, locator):
         self.logger.info(f"Klik elemen: {locator}")
         self.find_clickable(locator).click()
+
+    def js_click(self, locator):
+        self.logger.info(f"Klik elemen dengan JavaScript: {locator}")
+        element = self.find_clickable(locator)
+
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center'});",
+            element
+        )
+
+        self.driver.execute_script(
+            "arguments[0].click();",
+            element
+        )
 
     def type(self, locator, text):
         self.logger.info(f'Ketik "{text}" pada: {locator}')
